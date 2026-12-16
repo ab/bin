@@ -9,11 +9,15 @@ MIRROR=
 
 usage() {
     cat >&2 <<EOM
-usage: $(basename "$0") [options] VERSION [SUITE...]
+usage: $(basename "$0") [options] VERSION
 
 Download Ubuntu ISOs from a release mirror.
 
-If no SUITEs are given, defaults to desktop-amd64.
+By default, download desktop-amd64. (-x -d)
+To download different suites, pass (-d/-s and -a/-x accordingly).
+
+Downloads will resume partially downloaded files by default if a prior download
+was interrupted.
 
 Options:
 
@@ -37,6 +41,9 @@ For example:
 
     # Download Ubuntu 14.04.4 LTS
     $ $(basename "$0") 14.04.4
+
+    # Download Ubuntu 26.04 server and desktop
+    $ $(basename "$0") -sd 26.04
 
 EOM
 }
@@ -101,7 +108,13 @@ if [ -z "$MIRROR" ]; then
     fi
 fi
 
-if [ $# -lt 1 ]; then
+if [ $# -gt 1 ]; then
+    usage
+    echo >&2 "error: unexpected argument: $2"
+    exit 1
+fi
+
+if [ $# -ne 1 ]; then
     usage
     exit 1
 fi
@@ -155,7 +168,7 @@ for suite in "${suites[@]}"; do
         fi
     else
         if [[ $suite == *-arm64 ]]; then
-            echo >&2 "error: amd64 is only available from cdimage mirrors"
+            echo >&2 "error: arm64 is only available from cdimage mirrors"
             exit 2
         fi
     fi
