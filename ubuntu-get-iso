@@ -4,7 +4,7 @@ set -eu
 #DEFAULT_CD_MIRROR="https://cdimage.ubuntu.com/ubuntu/"
 DEFAULT_CD_MIRROR="https://mirrors.mit.edu/ubuntu-cdimage/ubuntu/"
 #DEFAULT_MIRROR="https://mirror.math.princeton.edu/pub/ubuntu-iso/"
-DEFAULT_MIRROR="http://mirrors.mit.edu/ubuntu-releases/"
+DEFAULT_MIRROR="https://mirrors.mit.edu/ubuntu-releases/"
 MIRROR=
 
 usage() {
